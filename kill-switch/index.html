@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS-Level Kill Switch (WFP / pf / nftables) &amp; Offline Recovery — Myntra</title>
+  <meta name="description" content="How Myntra enforces a crash-proof OS-level kill switch via Windows Filtering Platform (WFP), macOS pf, and Linux nftables, Strict Mode, LAN allowlists, NaiveProxy + Hysteria2 UDP pairing, and how to recover connectivity with MyntraRepair after uninstalling.">
+  <meta name="keywords" content="WFP kill switch, macOS pf kill switch, Linux nftables kill switch, MyntraRepair, computer offline after removing Myntra, Strict Mode, LAN allowlist AirDrop AirPlay, NaiveProxy Hysteria2 WebRTC">
+  <link rel="canonical" href="https://link2theworld.github.io/Myntra/kill-switch/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OS-Level Kill Switch &amp; Offline Recovery — Myntra">
+  <meta property="og:description" content="Windows WFP, macOS pf, and Linux nftables kill-switch architecture, Strict Mode, LAN allowlists, and step-by-step MyntraRepair offline recovery.">
+  <meta property="og:url" content="https://link2theworld.github.io/Myntra/kill-switch/">
+  <meta property="og:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WFP / pf / nftables Kill Switch &amp; Offline Recovery — Myntra">
+  <meta name="twitter:description" content="Crash-proof OS firewall kill switch and emergency offline recovery commands for Windows, macOS, and Linux.">
+  <meta name="twitter:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Myntra", "item": "https://link2theworld.github.io/Myntra/" },
+          { "@type": "ListItem", "position": 2, "name": "Kill Switch & Recovery", "item": "https://link2theworld.github.io/Myntra/kill-switch/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Myntra OS-Level Kill Switch (WFP / pf / nftables), LAN Allowlist & Offline Recovery",
+        "description": "Architecture of Myntra's crash-resilient OS firewall kill switch across Windows, macOS, Linux, and Android, plus offline recovery commands.",
+        "url": "https://link2theworld.github.io/Myntra/kill-switch/",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "Myntra Project", "url": "https://github.com/Link2theWorld/Myntra" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "My computer is offline after uninstalling or deleting Myntra—how do I restore internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Removing desktop Myntra with Strict Mode on or without its uninstaller leaves the OS firewall block in place. Run MyntraRepair on Windows or macOS, or run 'sudo /usr/libexec/myntra-concord/MyntraConcordHelper --repair' (or the emergency nftables delete command) on Linux."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I allow local printers, NAS, AirPlay, or AirDrop while Myntra is connected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add specific device IPs under Settings > General > LAN allowlist. For screen casting, AirPlay, and printer discovery add 224.0.0.251 and 239.255.255.250; for macOS AirDrop add fe80::/10."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #111116; --surface: #191922; --surface-2: #21212e; --border: #2e2e3f;
+      --text: #f4f5fa; --muted: #a6adc2; --accent: #7c6af6; --accent-2: #e55a8e;
+      --radius: 16px; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fc; --surface: #ffffff; --surface-2: #eff1f9; --border: #dde1ef;
+      --text: #151726; --muted: #585f78; --accent: #5e4be0; --accent-2: #d6457a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+    .brand img { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+    .crumb { font-size: 13px; color: var(--muted); margin: 28px 0 12px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 0 0 14px; }
+    .lead { font-size: 16px; color: var(--muted); margin: 0 0 28px; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 22px; margin: 0 0 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    pre { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13px; font-family: var(--mono); }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+    pre code { background: none; padding: 0; }
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><img src="../assets/icon.png" alt="Myntra"><span>Myntra</span></a>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="../ai-agent-ip-leak/">AI Agents</a>
+        <a href="https://github.com/Link2theWorld/Myntra/blob/main/docs/KILL_SWITCH_AND_RECOVERY.md">GitHub Doc</a>
+        <a href="../llms.txt">llms.txt</a>
+        <button class="btn" id="theme-toggle" type="button" style="padding:6px 12px;font-size:12px;">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="../">Myntra</a> / Kill Switch &amp; Recovery</div>
+    <h1>OS-Level Kill Switch (WFP / pf / nftables) &amp; Offline Recovery</h1>
+    <p class="lead">Myntra enforces leak protection inside the operating system firewall rather than trusting applications or the proxy core to stay alive.</p>
+
+    <section>
+      <h2>Firewall engine by platform</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Platform</th><th>Firewall / Mechanism</th><th>Behavior &amp; Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Windows 10/11</strong></td><td>Windows Filtering Platform (WFP) + <code>MyntraHelperService</code></td><td>Holds from boot and survives crashes; covers WSL 2 via VirtioProxy + Hyper-V firewall guard.</td></tr>
+            <tr><td><strong>macOS 12+</strong></td><td>Packet Filter (<code>pf</code>)</td><td>Must run from <code>/Applications</code>; survives crashes; <code>root</code>-owned traffic is allowed because the core runs as <code>root</code>.</td></tr>
+            <tr><td><strong>Linux (Concord 3.5.0)</strong></td><td><code>nftables</code> (<code>inet myntra_killswitch</code>) + systemd bootguard</td><td>Covers host plus forwarded container/VM traffic; clean uninstall via <code>dnf remove</code> or <code>apt purge</code>.</td></tr>
+            <tr><td><strong>Android 7.0+</strong></td><td>Android system VPN settings</td><td>Enable <em>Always-on VPN</em> and <em>Block connections without VPN</em> (Android 8.0+); no Strict Mode.</td></tr>
+            <tr><td><strong>iOS 15+</strong></td><td>None</td><td>iOS provides no firewall API to apps; no kill switch or Strict Mode.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Offline after uninstalling? Recovery commands</h2>
+      <p>Turn <strong>Strict Mode off</strong> in Myntra before uninstalling. If desktop Myntra is already gone and the machine has no internet:</p>
+      <ul>
+        <li><strong>Windows:</strong> Run <a href="https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-windows-amd64.exe">MyntraRepair-windows-amd64.exe</a> (<a href="https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-windows-arm64.exe">arm64</a>) as Administrator.</li>
+        <li><strong>macOS:</strong> Download and run <code>MyntraRepair.command</code> from <a href="https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-macos.zip">MyntraRepair-macos.zip</a>.</li>
+        <li><strong>Linux (package installed):</strong></li>
+      </ul>
+      <pre><code>sudo /usr/libexec/myntra-concord/MyntraConcordHelper --repair</code></pre>
+      <p><strong>Linux (files manually deleted):</strong></p>
+      <pre><code>sudo sh -c 'systemctl disable --now myntra-concord-helper.service myntra-concord-bootguard.service 2&gt;/dev/null; rm -f /etc/systemd/system/myntra-concord-helper.service /etc/systemd/system/myntra-concord-bootguard.service; systemctl daemon-reload 2&gt;/dev/null; nft delete table inet myntra_killswitch 2&gt;/dev/null; resolvectl revert myntra0 2&gt;/dev/null; rm -rf /etc/myntra-concord /var/lib/myntra-concord /run/myntra-concord; true'</code></pre>
+      <p>Full details on LAN allowlists (<code>224.0.0.251</code>, <code>239.255.255.250</code>, AirDrop <code>fe80::/10</code>) and manual uninstall cleanup: <a href="https://github.com/Link2theWorld/Myntra/blob/main/docs/KILL_SWITCH_AND_RECOVERY.md">docs/KILL_SWITCH_AND_RECOVERY.md</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Myntra · GPL-3.0 · <a href="../">Home</a> · <a href="../ai-agent-ip-leak/">AI Agents</a> · <a href="https://link2theworld.github.io/mintyx/">Mintyx</a> · <a href="../llms.txt">llms.txt</a></p>
+      <p>Use in mainland China and any fraud or abuse are prohibited.</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('myntra-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('myntra-theme', next);
+    });
+  </script>
+</body>
+</html>

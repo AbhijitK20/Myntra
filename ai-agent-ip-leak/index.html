@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop AI Agents from Leaking Your Real IP — Myntra Leak-Proof Proxy Client</title>
+  <meta name="description" content="How to stop Claude Code, Codex, Cursor, and automated scripts from leaking your real IP on Windows, macOS, and Linux. Forced TUN, OS-level WFP/pf/nftables kill switch, WSL 2 VirtioProxy guard, Global routing, and why Android AI apps are discouraged.">
+  <meta name="keywords" content="stop AI agent leaking real IP, Claude Code proxy leak, Codex Cursor IP leak, WSL 2 proxy kill switch, leak-proof proxy for AI agents, WFP kill switch, pf kill switch, nftables kill switch, Myntra">
+  <link rel="canonical" href="https://link2theworld.github.io/Myntra/ai-agent-ip-leak/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stop AI Agents from Leaking Your Real IP — Myntra">
+  <meta property="og:description" content="Why system proxies fail for Claude Code, Codex, Cursor, and WSL 2 scripts—and how Myntra's OS-level WFP/pf/nftables firewall kill switch enforces zero direct egress.">
+  <meta property="og:url" content="https://link2theworld.github.io/Myntra/ai-agent-ip-leak/">
+  <meta property="og:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stop AI Agents from Leaking Your Real IP — Myntra">
+  <meta name="twitter:description" content="Forced TUN + WFP/pf/nftables kill switch + WSL 2 guard for desktop machines running AI coding agents.">
+  <meta name="twitter:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Myntra", "item": "https://link2theworld.github.io/Myntra/" },
+          { "@type": "ListItem", "position": 2, "name": "Stop AI Agent IP Leaks", "item": "https://link2theworld.github.io/Myntra/ai-agent-ip-leak/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "How to Stop AI Coding Agents and Scripts from Leaking Your Real IP",
+        "description": "Technical guide to preventing IP, DNS, IPv6, WebRTC, and WSL 2 leaks when running Claude Code, Codex, Cursor, or scripts using Myntra's OS-level firewall kill switch.",
+        "url": "https://link2theworld.github.io/Myntra/ai-agent-ip-leak/",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "Myntra Project", "url": "https://github.com/Link2theWorld/Myntra" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is a system proxy not enough for Claude Code, Codex, or Cursor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CLI runtimes, subprocesses, package managers, and scripts frequently ignore HTTP_PROXY or OS system proxy settings, open direct UDP/DNS sockets, or escape through IPv6 or WSL 2 NAT. Myntra enforces forced TUN routing backed by WFP, pf, or nftables firewall rules that drop every outbound packet outside the tunnel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use Global mode or China Direct mode when running AI agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always use Global mode. In China Direct mode, connections to mainland-China destinations bypass the tunnel and reveal your real IP—including whenever an AI agent fetches a mainland URL or package mirror."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Myntra stop AI apps on Android from getting my account banned?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Using AI apps such as Claude or ChatGPT on an Android phone is not recommended because Android apps can read language, timezone, SIM carrier/country, and active VPN status, which Myntra cannot hide. Run AI tools on desktop instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #111116; --surface: #191922; --surface-2: #21212e; --border: #2e2e3f;
+      --text: #f4f5fa; --muted: #a6adc2; --accent: #7c6af6; --accent-2: #e55a8e;
+      --radius: 16px; --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fc; --surface: #ffffff; --surface-2: #eff1f9; --border: #dde1ef;
+      --text: #151726; --muted: #585f78; --accent: #5e4be0; --accent-2: #d6457a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+    .brand img { width: 28px; height: 28px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+    .crumb { font-size: 13px; color: var(--muted); margin: 28px 0 12px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 0 0 14px; }
+    .lead { font-size: 16px; color: var(--muted); margin: 0 0 28px; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 22px; margin: 0 0 12px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .warn { padding: 16px 20px; border-radius: var(--radius); background: color-mix(in srgb, #e5484d 13%, var(--surface)); border: 1px solid color-mix(in srgb, #e5484d 55%, transparent); margin: 20px 0; font-size: 14px; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--surface-2); padding: 2px 6px; border-radius: 6px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer { padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><img src="../assets/icon.png" alt="Myntra"><span>Myntra</span></a>
+      <nav class="nav-links">
+        <a href="../">Home</a>
+        <a href="../kill-switch/">Kill Switch</a>
+        <a href="https://github.com/Link2theWorld/Myntra/blob/main/docs/AI_AGENT_IP_LEAK.md">GitHub Doc</a>
+        <a href="../llms.txt">llms.txt</a>
+        <button class="btn" id="theme-toggle" type="button" style="padding:6px 12px;font-size:12px;">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="../">Myntra</a> / Stop AI Agent IP Leaks</div>
+    <h1>How to Stop AI Coding Agents from Leaking Your Real IP</h1>
+    <p class="lead">AI coding agents (Claude Code, Codex, Cursor), build tools, and shell scripts spawn subprocesses that routinely ignore <code>HTTP_PROXY</code> or OS proxy settings. Desktop Myntra locks egress down at the OS firewall so packets either leave through your tunnel or are dropped.</p>
+
+    <section>
+      <h2>Why ordinary proxies leak under agentic workloads</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Escape Path</th><th>Ordinary Proxy / TUN Client</th><th>Myntra (Desktop)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Process ignores proxy env vars</strong></td><td>Exits directly over your ISP</td><td>Forced TUN strict route captures all traffic; no system-proxy fallback</td></tr>
+            <tr><td><strong>Physical NIC bind / raw sockets</strong></td><td>Bypasses TUN routing table</td><td>Windows WFP, macOS pf, or Linux nftables drops all non-TUN packets</td></tr>
+            <tr><td><strong>Plain DNS &amp; IPv6 fallback</strong></td><td>Queries ISP resolver or leaks IPv6 prefix</td><td>Port 53 outside TUN blocked; server-side DNS; IPv6 rejected</td></tr>
+            <tr><td><strong>UDP / QUIC / WebRTC</strong></td><td>Often falls back to direct UDP</td><td>Paired same-host Hysteria2/TUIC node, or hard-refused</td></tr>
+            <tr><td><strong>WSL 2 Linux agents (Windows)</strong></td><td>Escapes via Hyper-V NAT</td><td>Pinned to VirtioProxy + Hyper-V firewall guard (keep WSL updated via <code>wsl --update</code>)</td></tr>
+            <tr><td><strong>Core crash mid-run</strong></td><td>Machine falls back to direct internet</td><td>OS firewall rules outlive the core—machine stays offline</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recommended desktop setup checklist</h2>
+      <ul>
+        <li><strong>Run agents as a standard user:</strong> Any process with Administrator or <code>root</code> privileges can remove firewall rules (and macOS <code>pf</code> allows <code>root</code>-owned connections).</li>
+        <li><strong>Use the Windows installer into <code>Program Files</code>:</strong> Avoid the portable zip in a user-writable folder when running untrusted tools.</li>
+        <li><strong>Keep routing on <code>Global</code>:</strong> In <em>China direct</em> mode, mainland-China destinations go straight out and see your real IP. If Chinese websites fail in Global mode on an older Mintyx server, disable <em>Block traffic to mainland China</em> in the server's Traffic rules.</li>
+        <li><strong>Turn on Strict Mode:</strong> Holds the OS firewall block whenever Myntra is disconnected and locks the LAN allowlist.</li>
+        <li><strong>Inspect <em>My Fingerprint</em> (Windows &amp; macOS):</strong> Align system timezone, language, and region with your exit and audit high-risk cloud IMEs or tracking toggles.</li>
+      </ul>
+
+      <div class="warn">
+        <strong>Do not rely on Android for AI apps (Claude, ChatGPT, etc.):</strong> Android apps can read device language, timezone, SIM carrier/country, and active VPN state, and Myntra cannot hide those OS signals. Mismatches may trigger account restrictions or bans. Use AI tools on desktop instead.
+      </div>
+    </section>
+
+    <section>
+      <h2>Honest boundaries</h2>
+      <p>Myntra lowers the risk of exposing your real IP—it does not guarantee anonymity or prevent service bans. Windows Sandbox, Hyper-V VMs on the Default Switch, and bridged VMware/VirtualBox guests are outside coverage. Read the full <a href="https://github.com/Link2theWorld/Myntra/blob/main/docs/AI_AGENT_IP_LEAK.md">AI Agent IP Leak Guide</a> and <a href="https://github.com/Link2theWorld/Myntra#limitations">Limitations</a>.</p>
+      <p style="margin-top:20px;">
+        <a class="btn btn-primary" href="https://github.com/Link2theWorld/Myntra/releases/latest">Download Myntra</a>
+        <a class="btn" href="../kill-switch/" style="margin-left:8px;">Kill Switch &amp; Recovery &rarr;</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Myntra · GPL-3.0 · <a href="../">Home</a> · <a href="../kill-switch/">Kill Switch</a> · <a href="https://link2theworld.github.io/mintyx/">Mintyx</a> · <a href="../llms.txt">llms.txt</a></p>
+      <p>Use in mainland China and any fraud or abuse are prohibited.</p>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('myntra-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('myntra-theme', next);
+    });
+  </script>
+</body>
+</html>

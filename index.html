@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Myntra — Leak-Proof NaiveProxy Client for Windows &amp; macOS (WFP/pf Kill Switch)</title>
-  <meta name="description" content="Every packet through the veil, or none at all. Myntra is a leak-proof NaiveProxy desktop client for Windows and macOS with forced TUN strict routing, OS-level WFP/pf kill switch, IPv6 block, server-side DNS, and paired Hysteria2 UDP—stopping apps and AI agents from leaking your real IP.">
-  <meta name="keywords" content="myntra, naiveproxy client, leak-proof proxy client, ai agent ip leak, kill switch, wfp kill switch, pf kill switch, dns leak protection, webrtc leak, ipv6 block, tun strict route, hysteria2, flclash, mihomo, clash meta, windows macos proxy">
+  <title>Myntra — Leak-Proof NaiveProxy Client for Windows, macOS, Linux &amp; Android (WFP/pf/nftables Kill Switch)</title>
+  <meta name="description" content="Every packet through the veil, or none at all. Myntra is an open-source (GPL-3.0) leak-proof NaiveProxy client for Windows, macOS, Linux, Android &amp; iOS (self-build) with forced TUN strict routing, OS-level WFP/pf/nftables firewall kill switch, IPv6 block, server-side DNS, and paired Hysteria2 UDP—stopping apps and AI agents from leaking your real IP.">
+  <meta name="keywords" content="myntra, naiveproxy client, leak-proof proxy client, ai agent ip leak, kill switch, wfp kill switch, pf kill switch, nftables kill switch, dns leak protection, webrtc leak, ipv6 block, tun strict route, hysteria2, flclash, mihomo, concord, windows macos linux android proxy">
   <link rel="canonical" href="https://link2theworld.github.io/Myntra/">
   <link rel="icon" type="image/png" href="assets/icon.png">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Myntra — Leak-Proof NaiveProxy Client for Windows &amp; macOS">
-  <meta property="og:description" content="Every packet through the veil, or none at all. Forced TUN, WFP/pf firewall kill switch, server-side DNS, IPv6 block, and paired Hysteria2 UDP—even AI agents cannot leak your real IP.">
+  <meta property="og:title" content="Myntra — Leak-Proof NaiveProxy Client for Windows, macOS, Linux &amp; Android">
+  <meta property="og:description" content="Every packet through the veil, or none at all. Forced TUN, WFP/pf/nftables firewall kill switch, server-side DNS, IPv6 block, and paired Hysteria2 UDP—even AI agents cannot leak your real IP.">
   <meta property="og:url" content="https://link2theworld.github.io/Myntra/">
   <meta property="og:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Myntra — Leak-Proof NaiveProxy Client for Windows &amp; macOS">
-  <meta name="twitter:description" content="Every packet through the veil, or none at all. OS-level kill switch and leak-proof NaiveProxy client for Windows &amp; macOS.">
+  <meta name="twitter:title" content="Myntra — Leak-Proof NaiveProxy Client for Windows, macOS, Linux &amp; Android">
+  <meta name="twitter:description" content="Every packet through the veil, or none at all. OS-level WFP/pf/nftables kill switch and leak-proof NaiveProxy client.">
   <meta name="twitter:image" content="https://link2theworld.github.io/Myntra/assets/myntra-social.png">
 
   <!-- Structured Data: SoftwareApplication + FAQPage -->
@@ -32,6 +32,8 @@
         "name": "Myntra",
         "applicationCategory": "NetworkingApplication",
         "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+        "softwareVersion": "4.1.1",
+        "dateModified": "2026-12-23",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://link2theworld.github.io/Myntra/",
         "codeRepository": "https://github.com/Link2theWorld/Myntra",
@@ -42,7 +44,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Every packet through the veil, or none at all. Leak-proof NaiveProxy desktop client for Windows and macOS with forced TUN strict routing, WFP/pf firewall kill switch, IPv6 blocking, server-side DNS, and paired Hysteria2 UDP."
+        "description": "Every packet through the veil, or none at all. Open-source leak-proof NaiveProxy client on the Concord core for Windows, macOS, Linux, Android, and iOS (self-build) with forced TUN strict routing, OS-level WFP/pf/nftables firewall kill switch, IPv6 blocking, server-side DNS, paired Hysteria2 UDP, and built-in Mintyx server management."
       },
       {
         "@type": "FAQPage",
@@ -52,7 +54,7 @@
             "name": "How do I stop an AI agent from leaking my real IP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run the AI agent under a standard user account while Myntra is connected. Even if Claude Code, Codex, Cursor, or a script ignores proxy settings, binds a physical network adapter, or opens raw UDP sockets, Windows Filtering Platform (WFP) or macOS pf drops every packet outside the TUN."
+              "text": "Run the AI agent on desktop under a standard user account while Myntra is connected in Global mode. Even if Claude Code, Codex, Cursor, or a script ignores proxy settings, binds a physical network adapter, or opens raw UDP sockets, Windows Filtering Platform (WFP), macOS pf, or Linux nftables drops every packet outside the TUN."
             }
           },
           {
@@ -68,7 +70,15 @@
             "name": "What happens if the proxy core crashes or the connection drops?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The machine stays offline instead of exposing your real IP. The kill switch rules live inside Windows Filtering Platform or macOS pf, outliving the core and holding from boot until Myntra takes over."
+              "text": "The machine stays offline instead of exposing your real IP. The kill switch rules live inside Windows Filtering Platform, macOS pf, or Linux nftables, outliving the core and holding from boot until Myntra takes over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Claude or ChatGPT on an Android phone with Myntra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using AI apps such as Claude or ChatGPT on an Android phone is not recommended because Android apps can read the phone's language, time zone, SIM carrier and country, and VPN status, which Myntra cannot hide and may lead to account bans. Use AI apps on a desktop computer instead."
             }
           }
         ]
@@ -180,7 +190,7 @@
     th { background: var(--surface-2); font-weight: 600; }
     tr:last-child td { border-bottom: 0; }
     footer { padding: 36px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
-    @media (max-width: 680px) { .nav-links a.hide-sm { display: none; } }
+    @media (max-width: 760px) { .nav-links a.hide-sm { display: none; } }
   </style>
 </head>
 <body>
@@ -191,8 +201,8 @@
         <span>Myntra</span>
       </a>
       <nav class="nav-links">
-        <a class="hide-sm" href="#protection">Leak Protection</a>
-        <a class="hide-sm" href="#compare">Compare</a>
+        <a class="hide-sm" href="ai-agent-ip-leak/">AI Agents</a>
+        <a class="hide-sm" href="kill-switch/">Kill Switch</a>
         <a class="hide-sm" href="#download">Download</a>
         <a class="hide-sm" href="https://link2theworld.github.io/mintyx/">Mintyx Server</a>
         <a href="https://github.com/Link2theWorld/Myntra">GitHub</a>
@@ -203,15 +213,16 @@
 
   <main class="wrap">
     <div class="hero">
-      <div class="pill">GPL-3.0 · Windows &amp; macOS · WFP / pf Firewall Kill Switch</div>
+      <div class="pill">GPL-3.0 · Windows · macOS · Linux · Android · WFP / pf / nftables Kill Switch</div>
       <h1>Every packet through the veil, or none at all.</h1>
       <p class="poem-zh" lang="zh">让我们一起来扮演云美国人。</p>
       <p class="lead">
-        A leak-proof NaiveProxy desktop client built for machines running AI coding agents, scripts, and untrusted tools. Forced TUN with strict route, OS-level firewall kill switch, IPv6 blocked, server-side DNS, and paired Hysteria2 UDP—so nothing slips around the tunnel.
+        A leak-proof NaiveProxy client built on the Concord core for machines running AI coding agents, scripts, and untrusted tools. Forced TUN with strict route, OS-level WFP/pf/nftables firewall kill switch, IPv6 blocked, server-side DNS, and paired Hysteria2 UDP—so nothing slips around the tunnel.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#download">Download</a>
         <a class="btn" href="https://github.com/Link2theWorld/Myntra">View on GitHub</a>
+        <a class="btn" href="https://github.com/Link2theWorld/Myntra/blob/main/docs/README.md">Knowledge Base</a>
         <a class="btn" href="https://github.com/Link2theWorld/Myntra/blob/main/README_zh_CN.md">简体中文文档</a>
       </div>
       <div class="shot">
@@ -222,11 +233,15 @@
 
     <section id="protection">
       <h2>Locked down at the operating system firewall</h2>
-      <p class="sub">Rather than asking apps to honor a system proxy, Myntra enforces the boundary at Windows Filtering Platform and macOS pf.</p>
+      <p class="sub">Rather than asking apps to honor a system proxy, desktop Myntra enforces the boundary at Windows Filtering Platform (WFP), macOS pf, and Linux nftables.</p>
       <div class="grid">
         <div class="card">
           <h3>OS-Level Kill Switch</h3>
-          <p>WFP on Windows and pf on macOS drop every packet outside the TUN. Rules hold from boot and survive if the proxy core crashes.</p>
+          <p>WFP on Windows, pf on macOS, and nftables on Linux drop every packet outside the TUN. Rules hold from boot and survive if the proxy core crashes. <a href="kill-switch/">How it works &rarr;</a></p>
+        </div>
+        <div class="card">
+          <h3>Built for AI Coding Agents</h3>
+          <p>Stop Claude Code, Codex, Cursor, and shell scripts from bypassing proxy variables or leaking via WSL 2 NAT. <a href="ai-agent-ip-leak/">AI agent guide &rarr;</a></p>
         </div>
         <div class="card">
           <h3>Browser-Grade NaiveProxy</h3>
@@ -241,19 +256,15 @@
           <p>Port 53 outside the tunnel is blocked and IPv6 is rejected, preventing ISP resolver leaks and dual-stack escapes.</p>
         </div>
         <div class="card">
-          <h3>WSL 2 &amp; LAN Isolation</h3>
-          <p>Pins WSL 2 to VirtioProxy with Hyper-V firewall coverage on Windows, and blocks local-network discovery unless explicitly allowlisted.</p>
-        </div>
-        <div class="card">
           <h3>Paired with Mintyx</h3>
-          <p>Need a server? Pair seamlessly with <a href="https://link2theworld.github.io/mintyx/">Mintyx</a>—the companion one-click self-hosted Xray &amp; NaiveProxy VPS panel.</p>
+          <p>Deploy and manage your own Xray &amp; NaiveProxy VPS straight inside Myntra via <a href="https://link2theworld.github.io/mintyx/">Mintyx</a>—no terminal needed.</p>
         </div>
       </div>
     </section>
 
     <section id="compare">
       <h2>How leak protection holds up</h2>
-      <p class="sub">Every common bypass vector closed by default.</p>
+      <p class="sub">Every common bypass vector closed by default on desktop.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -269,7 +280,7 @@
             </tr>
             <tr>
               <td><strong>Direct physical NIC bind / raw sockets</strong></td>
-              <td>WFP / pf drops every outbound packet not exiting through the TUN interface.</td>
+              <td>WFP / pf / nftables drops every outbound packet not exiting through the TUN interface.</td>
             </tr>
             <tr>
               <td><strong>ISP DNS query</strong></td>
@@ -322,7 +333,7 @@
 
   <footer>
     <div class="wrap">
-      <p>Myntra · Open-source under GPLv3 · Paired with <a href="https://link2theworld.github.io/mintyx/">Mintyx</a> · <a href="https://github.com/Link2theWorld/Myntra">GitHub</a> · <a href="mailto:i@fand.dev">i@fand.dev</a></p>
+      <p>Myntra · Open-source under GPLv3 · Paired with <a href="https://link2theworld.github.io/mintyx/">Mintyx</a> · <a href="https://link2theworld.github.io/kyuu/">KYUU Security</a> · <a href="https://github.com/Link2theWorld/Myntra/blob/main/docs/README.md">Docs</a> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="mailto:i@fand.dev">i@fand.dev</a></p>
       <p>Use in mainland China and any fraud or abuse are prohibited. 禁止在中国大陆使用，禁止用于任何黑灰产。</p>
     </div>
   </footer>
