@@ -31,7 +31,7 @@
         "@type": "SoftwareApplication",
         "name": "Myntra",
         "applicationCategory": "NetworkingApplication",
-        "operatingSystem": "Windows, macOS, Linux, iOS",
+        "operatingSystem": "Windows, macOS, Linux, Android, iOS",
         "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
         "url": "https://link2theworld.github.io/Myntra/",
         "codeRepository": "https://github.com/Link2theWorld/Myntra",
@@ -167,6 +167,13 @@
     }
     .card h3 { margin: 0 0 8px; font-size: 16px; }
     .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .warn {
+      max-width: 720px; margin: 0 0 24px; padding: 14px 18px; border-radius: var(--radius);
+      background: color-mix(in srgb, #e5484d 13%, var(--surface));
+      border: 1px solid color-mix(in srgb, #e5484d 55%, transparent);
+    }
+    .warn p { margin: 0; font-size: 14px; }
+    .warn p + p { margin-top: 8px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); }
@@ -287,10 +294,18 @@
 
     <section id="download">
       <h2>Download Myntra</h2>
-      <p class="sub">Runs on Windows 10+, macOS 12+, Linux (deb-based: Debian 13 and Ubuntu 26.04; rpm-based: Fedora) and iOS 15+, which you build yourself. New releases come out for Windows x64 and Apple Silicon Macs. Every release ships with signed <code>SHA256SUMS</code> on <a href="https://github.com/Link2theWorld/Myntra/releases/latest">GitHub Releases</a>.</p>
+      <p class="sub">Runs on Windows 10+, macOS 12+, Linux (deb-based: Debian 13 and Ubuntu 26.04; rpm-based: Fedora), Android 7.0+, and iOS 15+ if you build it yourself. New releases come out for Windows x64, Apple Silicon Macs and Android. Every release ships with signed <code>SHA256SUMS</code> on <a href="https://github.com/Link2theWorld/Myntra/releases/latest">GitHub Releases</a>.</p>
       <div class="cta-row" style="justify-content:flex-start;">
         <a class="btn btn-primary" href="https://github.com/Link2theWorld/Myntra/releases/latest">Windows 10/11 (x64)</a>
         <a class="btn" href="https://github.com/Link2theWorld/Myntra/releases/latest">macOS 12+ (Apple Silicon)</a>
+      </div>
+      <p class="sub">The Android app comes as an <code>.apk</code> for arm64 phones, with version numbers of its own. You turn on its kill switch in Android's VPN settings; the <a href="https://github.com/Link2theWorld/Myntra/blob/main/android/README.md">Android notes</a> show how.</p>
+      <div class="warn">
+        <p><strong>Using AI apps such as Claude or ChatGPT on an Android phone is not recommended: your account may be banned.</strong> Android apps can read the phone's language, time zone and SIM details and can tell that a VPN is on. Myntra can't change or hide any of that. Use AI apps on a computer instead.</p>
+        <p lang="zh"><strong>不建议在安卓手机上使用 Claude、ChatGPT 这类 AI 软件，可能会导致封号等问题。</strong>安卓软件能读到手机的语言、时区和 SIM 卡信息，也能看出开着 VPN，这些 Myntra 都改不了，也遮不住。要用 AI 软件，请在电脑上用。</p>
+      </div>
+      <div class="cta-row" style="justify-content:flex-start;">
+        <a class="btn" href="https://github.com/Link2theWorld/Myntra/releases?q=android">Android 7.0+ (arm64 APK)</a>
       </div>
       <p class="sub">Windows on ARM64, Intel Macs and Linux stay on Myntra Concord 3.5.0 and get no later releases. The Linux build installs on Fedora (<code>.rpm</code>), Debian 13 and Ubuntu 26.04 (<code>.deb</code>); see the <a href="https://github.com/Link2theWorld/Myntra#download">install notes</a>.</p>
       <div class="cta-row" style="justify-content:flex-start;margin-bottom:0;">
